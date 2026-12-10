@@ -32,26 +32,77 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": "https://zexlabs.com.ng/#organization",
-    "name": "ZEXLABS",
-    "url": "https://zexlabs.com.ng/",
-    "logo": "https://zexlabs.com.ng/logo.png",
-    "description": "Elite technology agency specializing in cybersecurity auditing, smart contract security, and hardened software engineering.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Lagos",
-      "addressRegion": "Lagos State",
-      "addressCountry": "NG"
-    },
-    "telephone": "+234 913 174 4823",
-    "email": "hello@zexlabs.com.ng",
-    "priceRange": "₦₦₦",
-    "areaServed": ["NG", "UK", "US"],
-    "sameAs": [
-      "https://linkedin.com/company/zexlabs",
-      "https://x.com/ZEXLABS",
-      "https://github.com/mal4crypt"
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://zexlabs.com.ng/#organization",
+        "name": "ZEXLABS",
+        "alternateName": "Zexlabs",
+        "url": "https://zexlabs.com.ng/",
+        "logo": "https://zexlabs.com.ng/logo.png",
+        "description": "Elite technology agency specializing in cybersecurity auditing, smart contract security, and hardened software engineering. Owns ZexCore and ZexCore Health.",
+        "address": [
+          {
+            "@type": "PostalAddress",
+            "addressLocality": "Akure",
+            "addressRegion": "Ondo State",
+            "addressCountry": "NG"
+          },
+          {
+            "@type": "PostalAddress",
+            "addressLocality": "Lagos",
+            "addressRegion": "Lagos State",
+            "addressCountry": "NG"
+          }
+        ],
+        "telephone": "+234 913 174 4823",
+        "email": "hello@zexlabs.com.ng",
+        "priceRange": "₦₦₦",
+        "areaServed": ["NG", "UK", "US"],
+        "founder": [
+          { "@id": "https://zexlabs.com.ng/#founder" },
+          { "@id": "https://zexlabs.com.ng/#cofounder" }
+        ],
+        "owns": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "ZexCore",
+            "applicationCategory": "BusinessApplication",
+            "description": "Owned by ZEXLABS."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "ZexCore Health",
+            "applicationCategory": "HealthApplication",
+            "description": "Owned by ZEXLABS."
+          }
+        ],
+        "sameAs": [
+          "https://linkedin.com/company/zexlabs",
+          "https://x.com/ZEXLABS",
+          "https://github.com/mal4crypt"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://zexlabs.com.ng/#founder",
+        "name": "Abayomi Mayomikun",
+        "alternateName": "mal4crypt",
+        "jobTitle": "Founder",
+        "telephone": "+234 810 208 5840",
+        "worksFor": { "@id": "https://zexlabs.com.ng/#organization" },
+        "affiliation": { "@id": "https://zexlabs.com.ng/#organization" },
+        "sameAs": ["https://github.com/mal4crypt", "https://github.com/malcryptt"]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://zexlabs.com.ng/#cofounder",
+        "name": "Nelson-Abiodun Williams Oluwashinnayomi",
+        "jobTitle": "Co-founder",
+        "telephone": "+234 913 174 4823",
+        "worksFor": { "@id": "https://zexlabs.com.ng/#organization" },
+        "affiliation": { "@id": "https://zexlabs.com.ng/#organization" }
+      }
     ]
   }
   </script>
