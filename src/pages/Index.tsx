@@ -19,10 +19,10 @@ const services = [
 ];
 
 const work = [
-  { name: "WSL Properties", sector: "Real estate, Nigeria", text: "Website revamp, including the Arya Luxe Gwarinpa page and a full rebrand." },
-  { name: "Gender Frontier Development Initiatives", sector: "NGO", text: "Website build, plus a written security audit with recommendations." },
-  { name: "Michael O. Ogunsakin & Co.", sector: "Law firm", text: "Website build, domain and email setup, plus a written security audit." },
-  { name: "Vektor", sector: "Blockchain security", text: "An AI-powered auditor for Solana smart contracts." },
+  { name: "Vektor", sector: "Security tool", text: "An AI-powered security auditor for Solana smart contracts, to find vulnerabilities before deployment." },
+  { name: "Taproot", sector: "Security tool", text: "An autonomous AI penetration testing agent for black-box assessments, from recon through reporting." },
+  { name: "ChainGuard", sector: "Security tool", text: "A smart contract analysis platform for EVM chains that flags issues such as reentrancy in Solidity code." },
+  { name: "Locksmith", sector: "Security tool", text: "An automated web application scanner that maps the attack surface and checks for OWASP Top 10 issues." },
 ];
 
 const Index = () => {
