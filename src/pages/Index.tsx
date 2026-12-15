@@ -1,103 +1,123 @@
-import { Layout, Terminal, Cpu, ShieldAlert, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
+const steps = [
+  { n: "01", title: "Scope", text: "We agree what we will build or test, and what counts as done." },
+  { n: "02", title: "Test", text: "We attack it the way a real adversary would. Manual testing, not just scanners." },
+  { n: "03", title: "Fix", text: "You get written findings with proof and clear remediation steps. We help you fix them." },
+  { n: "04", title: "Ship", text: "We re-test the fixes before anything goes live." },
+];
+
 const services = [
-  {
-    icon: Layout,
-    title: "Web & App Design",
-    description:
-      "Production-ready websites, web applications and mobile-first platforms. Clean architecture, sharp interfaces and code that scales, whether you are starting from scratch or redesigning.",
-  },
-  {
-    icon: Terminal,
-    title: "Custom Scripts & Automation",
-    description:
-      "Tooling, automation scripts, data pipelines and backend utilities built around your workflow. If a task is repetitive or manual, we remove it.",
-  },
-  {
-    icon: Cpu,
-    title: "AI Assistants & Integration",
-    description:
-      "AI assistants, agents and integrations that solve real problems and fit into your existing stack, from internal productivity tools to customer-facing chatbots.",
-  },
-  {
-    icon: ShieldAlert,
-    title: "Cybersecurity & Penetration Testing",
-    description:
-      "We test web apps, APIs and infrastructure the way an attacker would. Every finding comes with proof and clear remediation steps, so you fix what matters before someone else finds it.",
-  },
+  { n: "01", title: "Web and app engineering", text: "Websites, web applications and mobile-first platforms with clean architecture that scales." },
+  { n: "02", title: "Automation and scripts", text: "Tooling, data pipelines and backend utilities that remove repetitive, manual work." },
+  { n: "03", title: "AI systems", text: "Assistants, agents and integrations that fit into your existing stack and solve a real problem." },
+  { n: "04", title: "Security and penetration testing", text: "Web apps, APIs and infrastructure tested for what an attacker could reach, with every finding documented." },
+];
+
+const work = [
+  { name: "WSL Properties", sector: "Real estate, Nigeria", text: "Website revamp, including the Arya Luxe Gwarinpa page and a full rebrand." },
+  { name: "Gender Frontier Development Initiatives", sector: "NGO", text: "Website build, plus a written security audit with recommendations." },
+  { name: "Michael O. Ogunsakin & Co.", sector: "Law firm", text: "Website build, domain and email setup, plus a written security audit." },
+  { name: "Vektor", sector: "Blockchain security", text: "An AI-powered auditor for Solana smart contracts." },
 ];
 
 const Index = () => {
   useEffect(() => {
-    document.title = "ZEXLABS — Engineering and Security";
+    document.title = "ZEXLABS — Built by red teamers. Secured before it ships.";
   }, []);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
 
-      <section className="pt-40 pb-24 px-4 border-b border-border/50">
+      {/* Hero */}
+      <section className="pt-40 pb-28 px-4">
         <div className="container mx-auto">
-          <div className="max-w-4xl">
-          <p className="text-xs font-semibold tracking-widest uppercase text-primary mb-6">
-            Engineering and security, Nigeria
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground mb-10">
+            Engineering and security · Ondo and Lagos, Nigeria
           </p>
-          <h1 className="text-5xl md:text-7xl font-black tracking-tight leading-[1.05] mb-8">
-            We build.
-            <br />
-            <span className="text-primary">We secure.</span>
-            <br />
-            We automate.
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.02] max-w-4xl mb-10">
+            Built by red teamers. <span className="text-primary">Secured before it ships.</span>
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-10">
-            ZEXLABS builds secure web and mobile platforms, custom automation and AI systems, and runs penetration tests for
-            businesses in Nigeria, the UK and the US.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link to="/portfolio">
-              <Button size="lg" className="h-12 px-8 rounded-none bg-primary text-primary-foreground font-bold hover:bg-primary/90 w-full sm:w-auto">
-                See our work
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
-            </Link>
-            <Link to="/contact">
-              <Button variant="outline" size="lg" className="h-12 px-8 rounded-none font-bold w-full sm:w-auto">
-                Get in touch
-              </Button>
-            </Link>
-          </div>
-          <p className="text-sm text-muted-foreground mt-10">Ondo and Lagos, Nigeria · Working remotely with clients in the UK and US</p>
+          <div className="grid md:grid-cols-12 gap-8 items-end">
+            <p className="md:col-span-6 text-lg text-muted-foreground leading-relaxed">
+              ZEXLABS builds web and mobile platforms, automation and AI systems, and tests them for weaknesses before your
+              customers do. We work with clients across Nigeria, the UK and the US.
+            </p>
+            <div className="md:col-span-6 md:justify-self-end flex flex-wrap items-center gap-6">
+              <Link to="/contact" className="inline-flex items-center h-12 px-7 bg-primary text-primary-foreground font-semibold hover:bg-primary/90">
+                Start a project <ArrowRight className="ml-2 w-4 h-4" />
+              </Link>
+              <Link to="/portfolio" className="font-semibold underline underline-offset-4 hover:text-primary">
+                See the work
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="services" className="py-24 px-4">
+      {/* Process */}
+      <section className="border-t border-border py-24 px-4">
         <div className="container mx-auto">
-          <div className="max-w-2xl mb-16">
-            <p className="text-xs font-semibold tracking-widest uppercase text-primary mb-4">What we do</p>
-            <h2 className="text-4xl md:text-5xl font-black tracking-tight">Our services</h2>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary mb-12">How we work</p>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+            {steps.map((s) => (
+              <div key={s.n}>
+                <p className="font-mono text-sm text-muted-foreground mb-3">{s.n}</p>
+                <h3 className="text-2xl font-bold mb-3">{s.title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{s.text}</p>
+              </div>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {services.map((service) => {
-              const Icon = service.icon;
-              return (
-                <div key={service.title} className="rounded-xl border border-border bg-card p-8 md:p-10 flex flex-col">
-                  <Icon className="w-8 h-8 text-primary mb-6" />
-                  <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed mb-8 flex-1">{service.description}</p>
-                  <Link to="/contact" className="inline-flex items-center text-sm font-semibold text-primary hover:underline">
-                    Start a project <ArrowRight className="ml-2 w-4 h-4" />
-                  </Link>
-                </div>
-              );
-            })}
+      {/* Services */}
+      <section className="border-t border-border py-24 px-4">
+        <div className="container mx-auto">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary mb-12">What we do</p>
+          <ul className="divide-y divide-border border-y border-border">
+            {services.map((s) => (
+              <li key={s.n} className="grid md:grid-cols-12 gap-6 py-8">
+                <span className="md:col-span-1 font-mono text-sm text-muted-foreground pt-1">{s.n}</span>
+                <h3 className="md:col-span-4 text-2xl font-bold">{s.title}</h3>
+                <p className="md:col-span-7 text-muted-foreground leading-relaxed">{s.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Work */}
+      <section className="border-t border-border py-24 px-4">
+        <div className="container mx-auto">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Selected work</p>
+            <Link to="/portfolio" className="font-semibold underline underline-offset-4 hover:text-primary">All projects</Link>
           </div>
+          <ul className="divide-y divide-border border-y border-border">
+            {work.map((w) => (
+              <li key={w.name} className="grid md:grid-cols-12 gap-6 py-8">
+                <h3 className="md:col-span-5 text-2xl font-bold">{w.name}</h3>
+                <p className="md:col-span-3 font-mono text-sm text-muted-foreground pt-1">{w.sector}</p>
+                <p className="md:col-span-4 text-muted-foreground leading-relaxed">{w.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Closing */}
+      <section className="border-t border-border py-24 px-4">
+        <div className="container mx-auto max-w-3xl">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-8">Tell us what needs securing.</h2>
+          <Link to="/contact" className="inline-flex items-center h-12 px-7 bg-primary text-primary-foreground font-semibold hover:bg-primary/90">
+            Start a project <ArrowRight className="ml-2 w-4 h-4" />
+          </Link>
         </div>
       </section>
 
