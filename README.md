@@ -1,73 +1,55 @@
-# Welcome to your Lovable project
+# ZEXLABS — We Build. We Secure. We Automate.
 
-## Project info
+**ZEXLABS** is a high-performance, security-centric technology agency specializing in mission-critical web engineering, autonomous automation, and adversarial simulation.
 
-**URL**: https://lovable.dev/projects/b0ac7084-c4de-417d-a34b-90772084464c
+Born at the intersection of development and security, we harden digital infrastructure against the evolving threat landscape while delivering elite-level user experiences.
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## 🛠 Our Pillars
 
-**Use Lovable**
+- **Web & App Engineering:** High-performance, attacker-resistant platforms.
+- **Custom Scripts & Automation:** Complex workflow optimization and legacy bridging.
+- **AI Assistants & Integration:** State-of-the-art LLM reasoning and autonomous agents.
+- **Cybersecurity & Penetration Testing:** Deep reconnaissance and surface hardening.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/b0ac7084-c4de-417d-a34b-90772084464c) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## 🧪 Technical Stack
 
-**Use your preferred IDE**
+- **Framework:** [React v18](https://reactjs.org/) + [Vite](https://vitejs.dev/)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **UI Components:** [Radix UI](https://www.radix-ui.com/) + [shadcn/ui](https://ui.shadcn.com/)
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **State Management:** [React Query](https://tanstack.com/query/latest)
+- **Deployment:** [Vercel](https://vercel.com/)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+---
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## 🚀 Key Projects
 
-Follow these steps:
+Explore our high-fidelity technical projects:
+- **Vektor:** AI-powered Solana smart contract auditor.
+- **Taproot:** Autonomous AI penetration testing agent.
+- **Obelisk:** C++ vectorized query engine internals.
+- **ODPay:** Advanced fintech utility billing platform.
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+---
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## 🔐 Security Philosophy
 
-# Step 3: Install the necessary dependencies.
-npm i
+We are engineers who think like attackers. Security is not a feature we add at the end — it is the foundation of every line of code we ship.
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+> "In a world where everything is connected, nothing is safe. We bridge that gap." — *The ZEXLABS Methodology*
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 📬 Contact
 
-**Use GitHub Codespaces**
+- **WhatsApp/Call:** +234 916 470 3407
+- **Location:** Lagos, Nigeria | Remote (serving NG · UK · US)
+- **GitHub:** [mal4crypt](https://github.com/mal4crypt)
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/b0ac7084-c4de-417d-a34b-90772084464c) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+---
+© 2026 ZEXLABS. All rights reserved.

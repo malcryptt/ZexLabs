@@ -1,260 +1,217 @@
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useToast } from "@/hooks/use-toast";
-import { Instagram, Mail, Phone, MessageCircle, Clock } from "lucide-react";
+import React, { useState, useEffect } from 'react';
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { z } from "zod";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { MessageSquare, Mail, MapPin } from "lucide-react";
+import { FaGithub, FaInstagram, FaTwitter } from "react-icons/fa";
+import { useToast } from "@/hooks/use-toast";
 
-const contactSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Invalid email address"),
-  projectType: z.string().min(1, "Please select a project type"),
-  budget: z.string().min(1, "Please select a budget range"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-});
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || "YOUR_ACCESS_KEY_HERE";
 
-const Contact = () => {
+export default function Contact() {
+  useEffect(() => {
+    document.title = "Contact | ZEXLABS — Get In Touch";
+  }, []);
+  const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    projectType: "",
-    budget: "",
-    message: "",
+    subject: "",
+    message: ""
   });
-  const [loading, setLoading] = useState(false);
-  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
+    const whatsappMessage = `Hello ZEXLABS! My name is ${formData.name}. \n\nSubject: ${formData.subject}\n\n${formData.message}`;
+    window.open(`https://wa.me/2349164703407?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
 
+    setFormData({ name: "", email: "", subject: "", message: "" });
+    toast({
+      title: "Opening WhatsApp...",
+      description: "You're being redirected to chat with our engineering team.",
+    });
+  };
+
+  const handleEmailSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
     try {
-      contactSchema.parse(formData);
-
-      // Create WhatsApp message with form data
-      const message = `Hello! I'm interested in your services.\n\nName: ${formData.name}\nEmail: ${formData.email}\nProject Type: ${formData.projectType}\nBudget: ${formData.budget}\n\nMessage:\n${formData.message}`;
-      
-      const whatsappUrl = `https://wa.me/2349164703407?text=${encodeURIComponent(message)}`;
-      
-      // Open WhatsApp in new tab
-      window.open(whatsappUrl, '_blank');
-
-      toast({
-        title: "Redirecting to WhatsApp",
-        description: "Your message has been prepared.",
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `[ZEXLABS Inquiry] ${formData.subject}`,
+          from_name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          redirect: false,
+        }),
       });
-
-      setFormData({
-        name: "",
-        email: "",
-        projectType: "",
-        budget: "",
-        message: "",
-      });
-    } catch (error: any) {
-      toast({
-        title: "Error",
-        description: error.errors?.[0]?.message || "Please check your form inputs",
-        variant: "destructive",
-      });
+      const result = await response.json();
+      if (result.success) {
+        toast({ title: "Message Sent!", description: "Our engineering team will reach out within 24 hours." });
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      } else {
+        throw new Error(result.message);
+      }
+    } catch {
+      toast({ title: "Delivery Failed", description: "Please try WhatsApp or email us directly.", variant: "destructive" });
     } finally {
-      setLoading(false);
+      setIsSubmitting(false);
     }
   };
 
-  const handleChange = (field: string, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-  };
-
   return (
-    <div className="min-h-screen relative overflow-hidden">
-      {/* Contact watermark */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-        <div className="text-[17vw] font-bold opacity-[0.06] bg-gradient-to-tr from-accent via-primary-glow to-primary bg-clip-text text-transparent rotate-[15deg] whitespace-nowrap">
-          CONTACT
-        </div>
-      </div>
-      
+    <div className="min-h-screen bg-background text-foreground">
       <Navigation />
 
-      <main className="pt-32 pb-20 px-4">
-        <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-16 animate-fade-in">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">
-              Let's <span className="gradient-text">Connect</span>
+      <main className="pt-40 pb-32 px-4">
+        <div className="container mx-auto">
+          {/* Header */}
+          <div className="max-w-4xl mb-24 space-y-6">
+            <div className="text-[10px] font-black tracking-[0.3em] uppercase text-primary">
+              Get in Touch
+            </div>
+            <h1 className="text-5xl md:text-7xl font-black tracking-tighter">
+              Start the <span className="text-primary italic">Conversation</span>
             </h1>
-            <p className="text-xl text-muted-foreground">
-              Ready to bring your vision to life? Get in touch with us today
+            <p className="text-xl text-muted-foreground font-medium max-w-2xl leading-relaxed">
+              Whether you're looking for a full system audit or a custom-built
+              platform, our engineers are ready to build with you. We operate from Ondo and Lagos States, serving clients globally.
             </p>
           </div>
 
-          {/* Customer Support Section */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-            <div className="glass glass-hover rounded-lg p-6 text-center">
-              <div className="flex justify-center mb-4">
-                <Phone className="w-8 h-8 text-accent" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Phone Support</h3>
-              <p className="text-muted-foreground mb-3">
-                Speak with our team directly
-              </p>
-              <a
-                href="tel:+2349164703407"
-                className="text-accent hover:underline font-medium"
-              >
-                +234 916 470 3407
-              </a>
-            </div>
-
-            <div className="glass glass-hover rounded-lg p-6 text-center">
-              <div className="flex justify-center mb-4">
-                <MessageCircle className="w-8 h-8 text-accent" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">WhatsApp Chat</h3>
-              <p className="text-muted-foreground mb-3">
-                Quick responses via WhatsApp
-              </p>
-              <a
-                href="https://wa.me/2349164703407"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent hover:underline font-medium"
-              >
-                Start Chat
-              </a>
-            </div>
-
-            <div className="glass glass-hover rounded-lg p-6 text-center">
-              <div className="flex justify-center mb-4">
-                <Clock className="w-8 h-8 text-accent" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Support Hours</h3>
-              <p className="text-muted-foreground mb-3">
-                We're here to help you
-              </p>
-              <p className="text-accent font-medium">
-                Mon-Fri: 9AM - 6PM WAT
-              </p>
-            </div>
-          </div>
-
-          <div className="glass glass-hover rounded-lg p-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <Label htmlFor="name">Name</Label>
-                  <Input
-                    id="name"
-                    value={formData.name}
-                    onChange={(e) => handleChange("name", e.target.value)}
-                    placeholder="Your name"
-                    required
-                    className="mt-1 glass"
-                  />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
+            {/* Contact Info */}
+            <div className="space-y-12">
+              <div className="space-y-8">
+                <div className="group flex items-start gap-6">
+                  <div className="p-4 bg-primary/5 border border-primary/10 transition-colors group-hover:bg-primary/10">
+                    <MessageSquare className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-black uppercase tracking-widest text-primary mb-2">Technical Support</h4>
+                    <p className="text-xl font-bold tracking-tight">+234 913 174 4823</p>
+                    <p className="text-sm text-muted-foreground font-medium mt-1">Call us directly for urgent inquiries.</p>
+                  </div>
                 </div>
 
-                <div>
-                  <Label htmlFor="email">Email / WhatsApp</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => handleChange("email", e.target.value)}
-                    placeholder="your@email.com"
-                    required
-                    className="mt-1 glass"
-                  />
+                <div className="group flex items-start gap-6">
+                  <div className="p-4 bg-primary/5 border border-primary/10 transition-colors group-hover:bg-primary/10">
+                    <Mail className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-black uppercase tracking-widest text-primary mb-2">Email Inquiry</h4>
+                    <p className="text-xl font-bold tracking-tight">hello@zexlabs.com.ng</p>
+                    <p className="text-sm text-muted-foreground font-medium mt-1">Inquiries are sent directly to our executive team.</p>
+                  </div>
+                </div>
+
+                <div className="group flex items-start gap-6">
+                  <div className="p-4 bg-primary/5 border border-primary/10 transition-colors group-hover:bg-primary/10">
+                    <MapPin className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-black uppercase tracking-widest text-primary mb-2">Operations</h4>
+                    <p className="text-xl font-bold tracking-tight">Ondo & Lagos, Nigeria</p>
+                    <p className="text-sm text-muted-foreground font-medium mt-1">Serving clients globally from West Africa's tech hubs.</p>
+                  </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <Label htmlFor="projectType">Project Type</Label>
-                  <Select
-                    value={formData.projectType}
-                    onValueChange={(value) => handleChange("projectType", value)}
-                  >
-                    <SelectTrigger className="mt-1 glass">
-                      <SelectValue placeholder="Select project type" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="website">Website Design</SelectItem>
-                      <SelectItem value="mobile">Mobile App</SelectItem>
-                      <SelectItem value="ecommerce">E-commerce</SelectItem>
-                      <SelectItem value="redesign">Website Redesign</SelectItem>
-                      <SelectItem value="other">Other</SelectItem>
-                    </SelectContent>
-                  </Select>
+              <div className="pt-8 border-t border-border/20">
+                <h4 className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-6">Social Nodes</h4>
+                <div className="flex gap-4">
+                  <a href="https://github.com/mal4crypt" target="_blank" rel="noopener noreferrer" className="p-4 border border-border/20 hover:border-primary transition-all group">
+                    <FaGithub className="w-5 h-5 group-hover:text-primary" />
+                  </a>
+                  <a href="https://x.com/ZEXLABS?s=20" target="_blank" rel="noopener noreferrer" className="p-4 border border-border/20 hover:border-primary transition-all group">
+                    <FaTwitter className="w-5 h-5 group-hover:text-primary" />
+                  </a>
+                  <a href="https://www.instagram.com/zexlabs/#" target="_blank" rel="noopener noreferrer" className="p-4 border border-border/20 hover:border-primary transition-all group">
+                    <FaInstagram className="w-5 h-5 group-hover:text-primary" />
+                  </a>
                 </div>
-
-                <div>
-                  <Label htmlFor="budget">Budget Range</Label>
-                  <Select
-                    value={formData.budget}
-                    onValueChange={(value) => handleChange("budget", value)}
-                  >
-                    <SelectTrigger className="mt-1 glass">
-                      <SelectValue placeholder="Select budget" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="starter">₦100,000 - ₦200,000</SelectItem>
-                      <SelectItem value="growth">₦200,000 - ₦300,000</SelectItem>
-                      <SelectItem value="elite">₦300,000+</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-
-              <div>
-                <Label htmlFor="message">Message</Label>
-                <Textarea
-                  id="message"
-                  value={formData.message}
-                  onChange={(e) => handleChange("message", e.target.value)}
-                  placeholder="Tell us about your project..."
-                  rows={6}
-                  required
-                  className="mt-1 glass resize-none"
-                />
-              </div>
-
-              <Button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-gradient-to-r from-primary to-primary-glow hover:shadow-glow"
-              >
-                {loading ? "Sending..." : "Send Message"}
-              </Button>
-            </form>
-
-            <div className="mt-8 pt-8 border-t border-border">
-              <p className="text-center text-muted-foreground mb-4">
-                Prefer to chat directly?
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a
-                  href="https://instagram.com/devluxe.agency"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-accent hover:underline"
-                >
-                  <Instagram size={20} />
-                  @devluxe.agency
-                </a>
-                <a
-                  href="mailto:mal4crypt404@gmail.com"
-                  className="flex items-center gap-2 text-accent hover:underline"
-                >
-                  <Mail size={20} />
-                  mal4crypt404@gmail.com
-                </a>
               </div>
             </div>
+
+            {/* Contact Form */}
+            <Card className="rounded-none border-border/20 bg-card/10 backdrop-blur-sm shadow-none">
+              <CardContent className="p-10">
+                <form onSubmit={(e) => e.preventDefault()} className="space-y-6">
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary">Full Name</label>
+                        <Input
+                          required
+                          placeholder="Your Name"
+                          className="rounded-none border-border/20 bg-transparent h-12 focus:border-primary transition-all"
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary">Email Address</label>
+                        <Input
+                          required
+                          type="email"
+                          placeholder="name@company.com"
+                          className="rounded-none border-border/20 bg-transparent h-12 focus:border-primary transition-all"
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        />
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-primary">Subject</label>
+                      <Input
+                        required
+                        placeholder="Security Audit / New Platform / Retainer"
+                        className="rounded-none border-border/20 bg-transparent h-12 focus:border-primary transition-all"
+                        value={formData.subject}
+                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-primary">Message</label>
+                      <Textarea
+                        required
+                        placeholder="Tell us about your technical requirements..."
+                        className="rounded-none border-border/20 bg-transparent min-h-[160px] focus:border-primary transition-all resize-none"
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Button
+                      type="button"
+                      onClick={handleWhatsAppSubmit}
+                      className="w-full rounded-none h-14 bg-primary text-primary-foreground font-black uppercase tracking-[0.2em] group"
+                    >
+                      Chat on WhatsApp
+                      <MessageSquare className="ml-3 w-4 h-4 transition-transform group-hover:scale-110" />
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={handleEmailSubmit}
+                      disabled={isSubmitting}
+                      className="w-full rounded-none h-14 bg-transparent border-2 border-primary text-primary font-black uppercase tracking-[0.2em] group hover:bg-primary hover:text-primary-foreground transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      {isSubmitting ? "Sending..." : "Deliver via Email"}
+                      <Mail className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    </Button>
+                  </div>
+                </form>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </main>
@@ -262,6 +219,4 @@ const Contact = () => {
       <Footer />
     </div>
   );
-};
-
-export default Contact;
+}

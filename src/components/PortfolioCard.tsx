@@ -107,7 +107,9 @@ export default function PortfolioCard({
         <div className="flex gap-2">
           {item.project_url && (
             <a
-              href={item.project_url}
+              href={item.project_url.startsWith('http://') || item.project_url.startsWith('https://') 
+                ? item.project_url 
+                : `https://${item.project_url}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1"
