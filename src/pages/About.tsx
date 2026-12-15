@@ -6,7 +6,7 @@ import { Shield, Target, Cpu, Zap, Code2, Globe } from "lucide-react";
 
 export default function About() {
   React.useEffect(() => {
-    document.title = "About | ZEXLABS — Our Philosophy";
+    document.title = "About | ZEXLABS — Our Philosophy and Founders";
   }, []);
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -109,6 +109,36 @@ export default function About() {
                     ZEX
                   </div>
                 </div>
+              </Card>
+            </div>
+          </div>
+
+          {/* Leadership */}
+          <div className="mt-40 space-y-12">
+            <div className="text-[10px] font-black tracking-[0.3em] uppercase text-primary">
+              Leadership
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <Card className="rounded-none border-neutral-200 bg-white shadow-sm p-10 space-y-4">
+                <div className="text-[10px] font-black tracking-[0.25em] uppercase text-primary">
+                  Founder, Zexlabs and ZexCore
+                </div>
+                <h2 className="text-3xl font-black tracking-tighter">Abayomi Mayomikun</h2>
+                <p className="text-muted-foreground font-medium leading-relaxed">
+                  Founded Zexlabs and built ZexCore, the business platform, and ZexCore Health, the hospital and clinic system.
+                  Leads security audits, penetration testing and hardened software engineering, with more than three years in
+                  production across full-stack development, AI engineering and offensive security.
+                </p>
+              </Card>
+              <Card className="rounded-none border-neutral-200 bg-white shadow-sm p-10 space-y-4">
+                <div className="text-[10px] font-black tracking-[0.25em] uppercase text-primary">
+                  Co-founder, Zexlabs
+                </div>
+                <h2 className="text-3xl font-black tracking-tighter">Nelson-Abiodun Williams Oluwashinnayomi</h2>
+                <p className="text-muted-foreground font-medium leading-relaxed">
+                  Co-founder of Zexlabs, a cybersecurity and hardened application development agency serving clients across
+                  Nigeria, the United Kingdom and the United States.
+                </p>
               </Card>
             </div>
           </div>
