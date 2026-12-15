@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 
 .env
+
+# build artifacts
+*.tsbuildinfo
+vite.config.ts.timestamp-*.mjs
+supabase/.temp/
