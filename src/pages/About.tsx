@@ -121,7 +121,7 @@ export default function About() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <Card className="rounded-none border-neutral-200 bg-white shadow-sm p-10 space-y-4">
                 <div className="text-[10px] font-black tracking-[0.25em] uppercase text-primary">
-                  Founder, Zexlabs and ZexCore
+                  Founder and Technical Director, Zexlabs and ZexCore
                 </div>
                 <h2 className="text-3xl font-black tracking-tighter">Abayomi Mayomikun</h2>
                 <p className="text-muted-foreground font-medium leading-relaxed">
@@ -132,7 +132,7 @@ export default function About() {
               </Card>
               <Card className="rounded-none border-neutral-200 bg-white shadow-sm p-10 space-y-4">
                 <div className="text-[10px] font-black tracking-[0.25em] uppercase text-primary">
-                  Co-founder, Zexlabs
+                  Co-founder and Marketing Director, Zexlabs
                 </div>
                 <h2 className="text-3xl font-black tracking-tighter">Nelson-Abiodun Williams Oluwashinnayomi</h2>
                 <p className="text-muted-foreground font-medium leading-relaxed">
