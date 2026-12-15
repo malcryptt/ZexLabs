@@ -10,7 +10,6 @@ const Navigation = () => {
   const navLinks = [
     { path: "/", label: "Services" },
     { path: "/portfolio", label: "Work" },
-    { path: "/attack-surface", label: "Monitor" },
     { path: "/about", label: "About" },
     { path: "/pricing", label: "Pricing" },
     { path: "/contact", label: "Contact" },
@@ -26,7 +25,7 @@ const Navigation = () => {
             <div className="flex items-center gap-2">
               <img src="/logo.png" alt="ZEXLABS" className="h-8 md:h-10 mix-blend-darken contrast-[1.5] brightness-[1.1]" />
               <span className="text-xl md:text-2xl font-black tracking-tighter text-foreground group-hover:text-primary transition-colors uppercase">
-                ZEX<span className="text-primary italic">LABS</span>
+                ZEX<span className="text-primary">LABS</span>
               </span>
             </div>
           </Link>
