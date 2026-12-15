@@ -19,10 +19,10 @@ const services = [
 ];
 
 const work = [
+  { name: "WSL Interior Studio", sector: "Web platform", text: "An interior design platform with a premium presentation layer for a design studio, showing portfolios and project galleries." },
   { name: "Vektor", sector: "Security tool", text: "An AI-powered security auditor for Solana smart contracts, to find vulnerabilities before deployment." },
   { name: "Taproot", sector: "Security tool", text: "An autonomous AI penetration testing agent for black-box assessments, from recon through reporting." },
   { name: "ChainGuard", sector: "Security tool", text: "A smart contract analysis platform for EVM chains that flags issues such as reentrancy in Solidity code." },
-  { name: "Locksmith", sector: "Security tool", text: "An automated web application scanner that maps the attack surface and checks for OWASP Top 10 issues." },
 ];
 
 const Index = () => {
