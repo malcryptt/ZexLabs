@@ -67,7 +67,7 @@ All colors MUST be HSL.
 
 @layer utilities {
   .glass {
-    @apply bg-card/40 backdrop-blur-xl border border-border/50;
+    @apply bg-background/95 backdrop-blur-sm border border-border/50;
   }
 
   .glass-hover {
@@ -75,7 +75,7 @@ All colors MUST be HSL.
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-accent to-primary-glow bg-clip-text text-transparent;
+    color: hsl(var(--primary));
   }
 
   .animate-fade-in {

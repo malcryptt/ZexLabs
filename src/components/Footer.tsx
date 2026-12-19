@@ -12,7 +12,7 @@ const Footer = () => {
               <img src="/logo.png" alt="ZEXLABS" className="h-8 w-auto mix-blend-darken contrast-[1.5] brightness-[1.1]" />
               <div className="flex flex-col -space-y-1">
                 <span className="text-lg font-black tracking-tighter text-foreground leading-none uppercase">ZEX</span>
-                <span className="text-sm font-bold tracking-tighter text-primary italic leading-none uppercase">LABS</span>
+                <span className="text-sm font-bold tracking-tighter text-primary leading-none uppercase">LABS</span>
               </div>
             </Link>
             <p className="text-sm text-muted-foreground mb-6 font-medium">
