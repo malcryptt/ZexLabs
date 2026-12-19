@@ -84,6 +84,9 @@ const Footer = () => {
             <p className="text-xs text-muted-foreground">
               © 2026 ZEXLABS. All rights reserved.
             </p>
+            <p className="text-xs text-muted-foreground">
+              Founded by Abayomi Mayomikun and Nelson-Abiodun Williams Oluwashinnayomi.
+            </p>
             <div className="text-[10px] text-muted-foreground/50 tracking-tighter uppercase font-mono">
               Build. Secure. Automate.
             </div>
