@@ -53,3 +53,9 @@ We are engineers who think like attackers. Security is not a feature we add at t
 
 ---
 © 2026 ZEXLABS. All rights reserved.
+
+
+## Founders
+
+- [Abayomi Mayomikun](https://zexlabs.com.ng/about), Founder and Technical Director. Built ZexCore.
+- Nelson-Abiodun Williams Oluwashinnayomi, Co-founder and Marketing Director.
